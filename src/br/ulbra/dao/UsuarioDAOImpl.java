@@ -11,7 +11,7 @@ import java.util.List;
 public class UsuarioDAOImpl implements UsuarioDAO {
 
     @Override
-    public void salvar(Usuario usuario) {
+    public void cadastrar(Usuario usuario) {
         String sql = "INSERT INTO usuario (nome, email) VALUES (?, ?)";
 
         try (Connection conn = ConnectionFactory.getConnection();

@@ -61,7 +61,7 @@ public class UsuarioView extends javax.swing.JFrame {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
-        jPanel1.setBackground(new java.awt.Color(102, 102, 255));
+        jPanel1.setBackground(new java.awt.Color(51, 0, 51));
 
         jLabel1.setText("CRUD DE USUÁRIO");
 
@@ -75,7 +75,19 @@ public class UsuarioView extends javax.swing.JFrame {
 
         jLabel3.setText("NOME");
 
+        txtNome.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                txtNomeActionPerformed(evt);
+            }
+        });
+
         jLabel4.setText("E-MAIL");
+
+        txtEmail.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                txtEmailActionPerformed(evt);
+            }
+        });
 
         btnSalvar.setText("SALVAR");
         btnSalvar.addActionListener(new java.awt.event.ActionListener() {
@@ -227,7 +239,7 @@ public class UsuarioView extends javax.swing.JFrame {
     }//GEN-LAST:event_btnSalvarActionPerformed
 
     private void btnEditarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEditarActionPerformed
-        Long id = Long.parseLong(txtId.getText());
+       Long id = Long.parseLong(txtId.getText());
 
         String msg = controller.atualizar(
                 id,
@@ -243,7 +255,7 @@ public class UsuarioView extends javax.swing.JFrame {
     }//GEN-LAST:event_btnEditarActionPerformed
 
     private void btnExcluirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnExcluirActionPerformed
-             int confirm = JOptionPane.showConfirmDialog(null, "Deseja excluir o usuário(a) "+txtNome.getText()+" ? ","Exclusão",JOptionPane.YES_NO_OPTION);
+              int confirm = JOptionPane.showConfirmDialog(null, "Deseja excluir o usuário(a) "+txtNome.getText()+" ? ","Exclusão",JOptionPane.YES_NO_OPTION);
         Long id = Long.parseLong(txtId.getText());
         if (confirm == JOptionPane.YES_OPTION) {
             String msg = controller.deletar(id);
@@ -254,14 +266,15 @@ public class UsuarioView extends javax.swing.JFrame {
 }
        
 
+       
+
     }//GEN-LAST:event_btnExcluirActionPerformed
 
     private void btnLimparActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLimparActionPerformed
-           txtId.setText(null);
+          txtId.setText(null);
         txtNome.setText(null);
         txtEmail.setText(null);
         txtId.setFocusable(true);
-       
 
     }//GEN-LAST:event_btnLimparActionPerformed
 
@@ -277,6 +290,14 @@ public class UsuarioView extends javax.swing.JFrame {
         txtEmail.setText(tblUsuario.getValueAt(linha, 2).toString());
 
     }//GEN-LAST:event_tblUsuarioMouseClicked
+
+    private void txtNomeActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtNomeActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_txtNomeActionPerformed
+
+    private void txtEmailActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtEmailActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_txtEmailActionPerformed
 
     /**
      * @param args the command line arguments

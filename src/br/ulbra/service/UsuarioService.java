@@ -25,7 +25,7 @@ public class UsuarioService {
             throw new RuntimeException("Email inválido");
         }
 
-        dao.salvar(usuario);
+        dao.cadastrar(usuario);
     }
 
     public List<Usuario> listar() {
